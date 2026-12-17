@@ -8,10 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4
-        with:
-          path: ~/.platformio
-          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -19,9 +15,12 @@ jobs:
       - name: Install PlatformIO
         run: pip install platformio
       - name: Build
-        run: pio run -e esp32c3
+        run: pio run
+      - name: Rename firmware
+        run: |
+          find .pio/build -name firmware.bin -exec cp {} tfl_lamp.bin \;
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: tfl-lamp-firmware
-          path: .pio/build/esp32c3/firmware.bin
+          path: tfl_lamp.bin
