@@ -14,6 +14,11 @@ jobs:
           python-version: '3.11'
       - name: Install PlatformIO
         run: pip install platformio
+      - name: Prepare source
+        run: |
+          mkdir -p src
+          cp *.cpp src/ 2>/dev/null || true
+          cp include/*.h src/ 2>/dev/null || true
       - name: Build
         run: pio run
       - name: Rename firmware
